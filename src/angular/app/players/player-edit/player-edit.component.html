@@ -1,18 +1,23 @@
-<ng-template [ngIf]="playerForm.controls.id.value == ''">
+@if (playerForm.controls.id.value == '') {
+
     <loading></loading>
-</ng-template>
-<ng-template [ngIf]="playerForm.controls.id.value != ''">
+
+}
+@if (playerForm.controls.id.value != '') {
+
     <div class="card edit-form player-edit">
         <div class="card-content">
             <span class="card-title">Edit player</span>
             <form [formGroup]="playerForm">
-                <div *ngIf="!!email" class="row">
+                @if (!!email) {
+                <div class="row">
                     <div class="col s12">
                         <label class="player-email__label">Email</label>
 
                         <div class="player-email">{{email}}</div>
                     </div>
                 </div>
+                }
                 <div class="row">
                     <div class="input-field">
                         <input id="name" type="text" formControlName="name"
@@ -54,29 +59,37 @@
                         <label class="nationality">Nationality</label>
                         <select class="browser-default player-nationality" formControlName="nationality">
                             <option [value]="" disabled>Choose your nationality</option>
-                            <option *ngFor="let country of countries;" [value]="country.code" [selected]="country.code == nationality">
+                            @for (country of countries; track country) {
+                            <option [value]="country.code" [selected]="country.code == nationality">
                                 {{country.name}}
                             </option>
+                            }
                         </select>
                     </div>
                 </div>
-                <div class="row" *ngIf="pushSupported">
+                @if (pushSupported) {
+                <div class="row">
                     <div class="switch player-edit__notifications">
                         <span class="white-text">Notifications are <span [class.orange-text]="!pushEnabled" [class.green-text]="pushEnabled">{{notificationsStatusText}}</span> on this device.</span>
                     </div>
                 </div>
-                <div class="row" *ngIf="pushSupported">
+                }
+                @if (pushSupported) {
+                <div class="row">
                     <div class="switch player-edit__notifications">
                         <a class="waves-effect waves-teal btn green player-edit__btn player-edit__btn--notifications"
                            [class.brown]="pushEnabled" [class.darken-1]="pushEnabled" (click)="onNotificationsToggleClick($event)"
                            [class.disabled]="updatingPush">{{enableNotificationsText}}</a>
                     </div>
                 </div>
-                <div class="row" *ngIf="!pushSupported">
+                }
+                @if (!pushSupported) {
+                <div class="row">
                     <div class="switch player-edit__notifications grey-text">
                         <span>Notifications not supported on this device.</span>
                     </div>
                 </div>
+                }
 
                 <div class="row submit-row player-edit__submit-row">
                     <a class="waves-effect waves-teal btn red player-edit__btn player-edit__btn--cancel" (click)="onCancelClicked()">Cancel</a>
@@ -86,4 +99,5 @@
             </form>
         </div>
     </div>
-</ng-template>
+
+}

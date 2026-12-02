@@ -1,26 +1,34 @@
-<ng-template [ngIf]="game == null && !connectionError">
+@if (game == null && !connectionError) {
+
     <loading></loading>
-</ng-template>
-<ng-template [ngIf]="game == null && connectionError">
+
+}
+@if (game == null && connectionError) {
+
     <connection-error></connection-error>
-</ng-template>
-<div *ngIf="game != null" class="game-profile">
+
+}
+@if (game != null) {
+<div class="game-profile">
 
     <game [game]="game"></game>
     <div class="game__date">
         <small class="center grey-text">{{game.time | amCalendar:{lastDay: '[Yesterday at] HH:mm', sameDay: '[Today at] HH:mm', nextDay : '[Tomorrow at] HH:mm', lastWeek : '[last] dddd [at] HH:mm', nextWeek : 'dddd [at] HH:mm', sameElse : 'll HH:mm'} }}</small>
     </div>
     <game-flow [game]="game"></game-flow>
-    <ng-template [ngIf]="playerId && !deletable">
+    @if (playerId && !deletable) {
+
         <div class="fixed-action-btn">
             <a class="btn-floating global__btn--comment green" (click)="onCommentClicked()" [attr.disabled]="online?null:true"><i class="material-icons">comment</i></a>
         </div>
-    </ng-template>
+    
+    }
 
 
     <game-points [game]="game"></game-points>
 
-    <div *ngIf="deletable" class="fixed-action-btn">
+    @if (deletable) {
+    <div class="fixed-action-btn">
         <a class="btn-floating btn light-blue lighten-2">
             <i class="material-icons">menu</i>
         </a>
@@ -33,8 +41,10 @@
                     class="material-icons">delete</i></a></li>
         </ul>
     </div>
+    }
 
 </div>
+}
 <div class="modal center" materialize="modal">
     <div class="modal-content">
         <h6 class="center">Game comment</h6>

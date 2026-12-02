@@ -1,10 +1,14 @@
-<ng-template [ngIf]="teams == null">
+@if (teams == null) {
+
     <loading></loading>
-</ng-template>
-<div *ngIf="teams != null">
+
+}
+@if (teams != null) {
+<div>
     <div class="row">
         <div class="col s12">
             <team-list [teams]="teams" [pageCount]="pageCount" [observer]="this" hideSearchField="true"></team-list>
         </div>
     </div>
 </div>
+}

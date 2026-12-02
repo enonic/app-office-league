@@ -1,10 +1,15 @@
-<ng-template [ngIf]="league == null && !connectionError">
+@if (league == null && !connectionError) {
+
     <loading></loading>
-</ng-template>
-<ng-template [ngIf]="league == null && connectionError">
+
+}
+@if (league == null && connectionError) {
+
     <connection-error></connection-error>
-</ng-template>
-<ng-template [ngIf]="league != null">
+
+}
+@if (league != null) {
+
     <div class="row">
         <div class="col s12">
             <ul class="row list">
@@ -46,4 +51,5 @@
             <a (click)="onConfirmPlayerJoin(false)" class="modal-action waves-effect btn-flat red white-text">Deny</a>
         </div>
     </div>
-</ng-template>
+
+}

@@ -1,10 +1,15 @@
-<ng-template [ngIf]="league == null && !connectionError">
+@if (league == null && !connectionError) {
+
     <loading></loading>
-</ng-template>
-<ng-template [ngIf]="league == null && connectionError">
+
+}
+@if (league == null && connectionError) {
+
     <connection-error></connection-error>
-</ng-template>
-<ng-template [ngIf]="league != null">
+
+}
+@if (league != null) {
+
 
     <div class="row league-profile__details">
 
@@ -14,49 +19,73 @@
                 <span class="league-profile__name">{{league.name}}</span>
              </div>
             <div class="league-profile__description">{{league.description}}</div>
-            <div class="league-profile__stats" *ngIf="league.stats">
-                <div class="league-profile__player-count" *ngIf="league.stats.playerCount > 0">{{format(league.stats.playerCount, '', 'player', 'players')}}</div>
-                <div class="league-profile__team-count" *ngIf="league.stats.teamCount > 0">{{format(league.stats.teamCount, '', 'team', 'teams')}}</div>
-                <div class="league-profile__game-count" *ngIf="league.stats.gameCount > 0">{{format(league.stats.gameCount, '', 'game', 'games')}}</div>
+            @if (league.stats) {
+            <div class="league-profile__stats">
+                @if (league.stats.playerCount > 0) {
+                <div class="league-profile__player-count">{{format(league.stats.playerCount, '', 'player', 'players')}}</div>
+                }
+                @if (league.stats.teamCount > 0) {
+                <div class="league-profile__team-count">{{format(league.stats.teamCount, '', 'team', 'teams')}}</div>
+                }
+                @if (league.stats.gameCount > 0) {
+                <div class="league-profile__game-count">{{format(league.stats.gameCount, '', 'game', 'games')}}</div>
+                }
             </div>
+            }
 
         </div>
     </div>
 
     <div class="row league-profile__play">
-        <div *ngIf="playerInLeague" class="center">
+        @if (playerInLeague) {
+        <div class="center">
             <a class="waves-effect waves-light btn global__btn global__btn--play" (click)="onPlayClicked()"><i class="material-icons left">play_arrow</i>Play Game</a>
         </div>
-        <div *ngIf="userAuthenticated && !playerInLeague && !joinLeagueRequested" class="center">
+        }
+        @if (userAuthenticated && !playerInLeague && !joinLeagueRequested) {
+        <div class="center">
             <a class="waves-effect waves-light btn global__btn global__btn--play" (click)="onJoinClicked()" [attr.disabled]="online?null:true"><i class="material-icons left">stars</i>Join this league</a>
         </div>
-        <div *ngIf="!playerInLeague && joinLeagueRequested" class="center">
+        }
+        @if (!playerInLeague && joinLeagueRequested) {
+        <div class="center">
             <a class="waves-effect waves-light btn global__btn global__btn--pending" (click)="showModalPending()"><i class="material-icons left">more_horiz</i>Waiting for approval</a>
         </div>
+        }
     </div>
 
-    <div *ngIf="adminInLeague || playerSystemAdmin" class="fixed-action-btn click-to-toggle">
+    @if (adminInLeague || playerSystemAdmin) {
+    <div class="fixed-action-btn click-to-toggle">
         <a class="btn-floating btn-large light-blue lighten-2">
             <i class="material-icons">more_vert</i>
         </a>
         <ul>
-            <li *ngIf="playerSystemAdmin"><a class="btn-floating purple" (click)="onRankingRefreshClicked()" style="transform: scaleY(0.4) scaleX(0.4) translateY(40px) translateX(0px); opacity: 0;" [attr.disabled]="online?null:true"><i class="material-icons">poll</i></a></li>
+            @if (playerSystemAdmin) {
+            <li><a class="btn-floating purple" (click)="onRankingRefreshClicked()" style="transform: scaleY(0.4) scaleX(0.4) translateY(40px) translateX(0px); opacity: 0;" [attr.disabled]="online?null:true"><i class="material-icons">poll</i></a></li>
+            }
             <li><a class="btn-floating green" (click)="onAddPlayerClicked()" style="transform: scaleY(0.4) scaleX(0.4) translateY(40px) translateX(0px); opacity: 0;" [attr.disabled]="online?null:true"><i class="material-icons">person_add</i></a></li>
             <li><a class="btn-floating blue" (click)="onEditClicked()" style="transform: scaleY(0.4) scaleX(0.4) translateY(40px) translateX(0px); opacity: 0;" [attr.disabled]="online?null:true"><i class="material-icons">mode_edit</i></a></li>
-            <li *ngIf="playerInLeague || joinLeagueRequested"><a class="btn-floating red" (click)="onLeaveClicked()" style="transform: scaleY(0.4) scaleX(0.4) translateY(40px) translateX(0px); opacity: 0;" [attr.disabled]="online?null:true"><i class="material-icons">directions_run</i></a></li>
+            @if (playerInLeague || joinLeagueRequested) {
+            <li><a class="btn-floating red" (click)="onLeaveClicked()" style="transform: scaleY(0.4) scaleX(0.4) translateY(40px) translateX(0px); opacity: 0;" [attr.disabled]="online?null:true"><i class="material-icons">directions_run</i></a></li>
+            }
             <li><a class="btn-floating red" (click)="onDeleteClicked()" style="transform: scaleY(0.4) scaleX(0.4) translateY(40px) translateX(0px); opacity: 0;" [attr.disabled]="online?null:true"><i class="material-icons">delete</i></a></li>
         </ul>
     </div>
-    <div *ngIf="!adminInLeague && (playerInLeague || joinLeagueRequested)" class="fixed-action-btn">
+    }
+    @if (!adminInLeague && (playerInLeague || joinLeagueRequested)) {
+    <div class="fixed-action-btn">
         <a (click)="onLeaveClicked()" class="btn-floating btn-large waves-effect waves-light red" [attr.disabled]="online?null:true"><i class="material-icons">directions_run</i></a>
     </div>
+    }
 
     <div class="row">
         <div class="col s12">
-            <ng-template [ngIf]="activeGames.length > 0">
+            @if (activeGames.length > 0) {
+
                 <game-list [title]="'Active games'"
                            [games]="activeGames"></game-list>
-            </ng-template>
+            
+            }
 
         </div>
     </div>
@@ -162,5 +191,6 @@
         </div>
     </div>
 
-</ng-template>
+
+}
 

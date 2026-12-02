@@ -1,26 +1,37 @@
-<ng-template [ngIf]="game == null">
+@if (game == null) {
+
     <div class="empty-text blue-grey-text">Loading...</div>
-</ng-template>
-<ng-template [ngIf]="game != null">
+
+}
+@if (game != null) {
+
 
 
     <div class="game-points">
 
-        <div *ngFor="let entry of timeline" class="game-points__item">
+        @for (entry of timeline; track entry) {
+        <div class="game-points__item">
             <div class="game-points__score">
-                <ng-template [ngIf]="!entry.isComment">
+                @if (!entry.isComment) {
+
                     <span>{{entry.score}}</span>
-                </ng-template>
-                <ng-template [ngIf]="entry.isComment">
+                
+                }
+                @if (entry.isComment) {
+
                     <i class="material-icons white-text text-lighten-3">comment</i>
-                </ng-template>
+                
+                }
             </div>
-            <img *ngIf="entry.imageUrl" src="{{entry.imageUrl}}?size=200" class="game-points__avatar game-points__avatar--{{entry.side}}"/>
+            @if (entry.imageUrl) {
+            <img src="{{entry.imageUrl}}?size=200" class="game-points__avatar game-points__avatar--{{entry.side}}"/>
+            }
             <div class="game-points__event">
                 <div class="game-points__comment">{{entry.text}}</div>
             </div>
             <div class="game-points__time">{{entry.time}}</div>
         </div>
+        }
     </div>
 
     <!--<div class="row list">
@@ -51,4 +62,5 @@
         </div>
     </div>-->
 
-</ng-template>
+
+}

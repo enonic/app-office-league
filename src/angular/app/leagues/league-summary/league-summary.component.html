@@ -1,7 +1,10 @@
-<ng-template [ngIf]="league == null">
+@if (league == null) {
+
     <loading></loading>
-</ng-template>
-<ng-template [ngIf]="league != null">
+
+}
+@if (league != null) {
+
     <!--<div class="league-summary">
         <img src="{{league.imageUrl}}" alt="{{league.name}}" class="circle">
         <div class="primary">
@@ -21,9 +24,15 @@
         <img src="{{league.imageUrl}}?size=42" alt="{{league.name}}" class="league-summary__avatar">
 
         <div class="league-summary__name">{{league.name}}</div>
-        <div class="league-summary__ranking" *ngIf="ranking > 0">{{ranking}}<span>{{rankingText()}}</span></div>
-        <div class="league-summary__rating" *ngIf="rating > 0">{{ratingPoints()}}</div>
-        <a *ngIf="displayPlayBtn" class="league-summary__play" (click)="onPlayClicked($event)"><i class="material-icons">play_arrow</i></a>
+        @if (ranking > 0) {
+        <div class="league-summary__ranking">{{ranking}}<span>{{rankingText()}}</span></div>
+        }
+        @if (rating > 0) {
+        <div class="league-summary__rating">{{ratingPoints()}}</div>
+        }
+        @if (displayPlayBtn) {
+        <a class="league-summary__play" (click)="onPlayClicked($event)"><i class="material-icons">play_arrow</i></a>
+        }
         <!-- <div class="primary">
              <span class="title">{{player.name}}</span>&lt;!&ndash;
              <p *ngIf="player.description" class="grey-text darken-3">{{player.description}}</p>&ndash;&gt;
@@ -35,4 +44,5 @@
             </div>
         </div>-->
     </div>
-</ng-template>
+
+}

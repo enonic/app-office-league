@@ -1,10 +1,16 @@
 <div class="league-list" [class.with-header]="!!title">
-    <h4 *ngIf="title" class="league-list__heading">{{title}}</h4>
-    <a href="#!" class="league-list__item" *ngFor="let league of leagues" (click)="onLeagueClicked(league, $event)">
+    @if (title) {
+    <h4 class="league-list__heading">{{title}}</h4>
+    }
+    @for (league of leagues; track league) {
+    <a href="#!" class="league-list__item" (click)="onLeagueClicked(league, $event)">
         <league-summary [league]="league"></league-summary>
     </a>
-    <p *ngIf="leagues?.length == 0" class="league-list__item league-list__item--empty">
+    }
+    @if (leagues?.length == 0) {
+    <p class="league-list__item league-list__item--empty">
         No leagues
     </p>
+    }
 </div>
 

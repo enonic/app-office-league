@@ -60,17 +60,23 @@
             </div>
         </div>
 
-        <div *ngIf="pointsToWin" class="row center new-game__rules">
+        @if (pointsToWin) {
+        <div class="row center new-game__rules">
             <div>
                 <hr/>
-                <div>The first one to score <span class="new-game__rules--value">{{pointsToWin}}</span><span *ngIf="minimumDifference > 1">, by at least <span
+                <div>The first one to score <span class="new-game__rules--value">{{pointsToWin}}</span>@if (minimumDifference > 1) {
+<span>, by at least <span
                         class="new-game__rules--value">{{minimumDifference}}</span> points difference,</span>
+        }
                     wins.
                 </div>
-                <div *ngIf="teamMode && halfTimeSwitch">Team players switch position after one side gets to <span
+                @if (teamMode && halfTimeSwitch) {
+                <div>Team players switch position after one side gets to <span
                         class="new-game__rules--value">{{halfTimeScore}}</span> points.
                 </div>
+                }
             </div>
         </div>
+}
     </div>
 </div>

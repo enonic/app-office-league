@@ -1,33 +1,56 @@
-<ng-template [ngIf]="player == null && !connectionError">
+@if (player == null && !connectionError) {
+
     <loading></loading>
-</ng-template>
-<ng-template [ngIf]="player == null && connectionError">
+
+}
+@if (player == null && connectionError) {
+
     <connection-error></connection-error>
-</ng-template>
-<div *ngIf="player != null" class="player-profile">
+
+}
+@if (player != null) {
+<div class="player-profile">
 
 
-    <div *ngIf="editable" class="fixed-action-btn">
+    @if (editable) {
+    <div class="fixed-action-btn">
         <a class="btn-floating btn-large waves-effect waves-light light-blue" (click)="onEditClicked()" [attr.disabled]="online?null:true"><i class="material-icons">mode_edit</i></a>
     </div>
+    }
 
     <div class="row player-profile__details">
         <img src="{{player.imageUrl}}?size=200" class="player-profile__avatar" alt="{{player.name}}">
         <div class="player-profile__info">
             <div class="player-profile__name-wrapper">
                 <span class="player-profile__name">{{player.name}}</span>
-                <div *ngIf="player.nationality != null" class="player-profile__flag flag-icon flag-icon-{{player.nationality}}" title="{{getNationality()}}"></div>
+                @if (player.nationality != null) {
+                <div class="player-profile__flag flag-icon flag-icon-{{player.nationality}}" title="{{getNationality()}}"></div>
+                }
             </div>
-            <div *ngIf="player.fullname != null" class="player-profile__fullname">{{player.fullname}}</div>
-            <div *ngIf="player.email != null" class="player-profile__email">{{player.email}}</div>
+            @if (player.fullname != null) {
+            <div class="player-profile__fullname">{{player.fullname}}</div>
+            }
+            @if (player.email != null) {
+            <div class="player-profile__email">{{player.email}}</div>
+            }
             <div class="player-profile__description">{{player.description}}</div>
 
-            <div class="player-profile__stats" *ngIf="player.stats">
-                <div class="player-profile__game-count" *ngIf="player.stats.gameCount > 0">{{format(player.stats.gameCount, '', 'game', 'games')}} played</div>
-                <div class="player-profile__game-count" *ngIf="player.stats.goalCount > 0">{{format(player.stats.goalCount, '', 'goal', 'goals')}} scored</div>
-                <div class="player-profile__game-count" *ngIf="player.stats.gameCount > 0">{{formatPercent(player.stats.winningPercent*100)}}% games won</div>
-                <div class="player-profile__game-count" *ngIf="player.stats.gameCount > 0">{{formatPercent(player.stats.goalsPerGame, 2)}} goals per game</div>
+            @if (player.stats) {
+            <div class="player-profile__stats">
+                @if (player.stats.gameCount > 0) {
+                <div class="player-profile__game-count">{{format(player.stats.gameCount, '', 'game', 'games')}} played</div>
+                }
+                @if (player.stats.goalCount > 0) {
+                <div class="player-profile__game-count">{{format(player.stats.goalCount, '', 'goal', 'goals')}} scored</div>
+                }
+                @if (player.stats.gameCount > 0) {
+                <div class="player-profile__game-count">{{formatPercent(player.stats.winningPercent*100)}}% games won</div>
+                }
+                @if (player.stats.gameCount > 0) {
+                <div class="player-profile__game-count">{{formatPercent(player.stats.goalsPerGame, 2)}} goals per game</div>
+                }
             </div>
+            }
         </div>
     </div>
 
@@ -44,3 +67,4 @@
     </div>
 
 </div>
+}

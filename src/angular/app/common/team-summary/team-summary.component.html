@@ -1,12 +1,19 @@
-<ng-template [ngIf]="team == null">
+@if (team == null) {
+
     <loading></loading>
-</ng-template>
-<ng-template [ngIf]="team != null">
+
+}
+@if (team != null) {
+
     <div class="team-summary">
-        <div class="team-summary__ranking" *ngIf="ranking > 0">{{ranking}}</div>
+        @if (ranking > 0) {
+        <div class="team-summary__ranking">{{ranking}}</div>
+        }
         <img src="{{team.imageUrl}}?size=42" alt="{{team.name}}" class="team-summary__avatar">
         <div class="team-summary__name">{{team.name}}</div>
-        <div class="team-summary__rating" *ngIf="rating > 0">{{ratingPoints()}}</div>
+        @if (rating > 0) {
+        <div class="team-summary__rating">{{ratingPoints()}}</div>
+        }
         <!--<img src="{{team.imageUrl}}?size=42" alt="{{team.name}}" class="circle">
         <div class="primary">
             <span class="title">{{team.name}}</span>
@@ -22,4 +29,5 @@
         </div>-->
     </div>
 
-</ng-template>
+
+}
