@@ -1,15 +1,22 @@
-<ng-template [ngIf]="leagueForm == null">
+@if (leagueForm == null) {
+
     <loading></loading>
-</ng-template>
-<ng-template [ngIf]="leagueForm != null">
+
+}
+@if (leagueForm != null) {
+
     <div class="card edit-form league-edit-create">
         <div class="card-content">
-            <ng-template [ngIf]="editMode">
+            @if (editMode) {
+
                 <span class="card-title">Edit league</span>
-            </ng-template>
-            <ng-template [ngIf]="!editMode">
+            
+            }
+            @if (!editMode) {
+
                 <span class="card-title">Create league</span>
-            </ng-template>
+            
+            }
             <form [formGroup]="leagueForm">
                 <div class="row">
                     <div class="input-field">
@@ -49,7 +56,8 @@
                         </div>
                     </div>
                 </div>
-                <ng-template [ngIf]="!editMode">
+                @if (!editMode) {
+
                     <div class="row">
                         <div class="">
                             <label>Players</label>
@@ -62,7 +70,8 @@
                             </div>
                         </div>
                     </div>
-                </ng-template>
+                
+                }
 
                 <fieldset>
                     <legend>Rules</legend>
@@ -98,17 +107,21 @@
                 </fieldset>
 
                 <div class="row submit-row league-edit-create__submit-row">
-                    <ng-template [ngIf]="!editMode">
+                    @if (!editMode) {
+
                         <a class="waves-effect waves-teal btn red league-edit-create__btn league-edit-create__btn--cancel" (click)="onCancelClicked()">Cancel</a>
                         <a class="waves-effect waves-teal btn light-blue league-edit-create__btn league-edit-create__btn--submit"
                            [attr.disabled]="!online||!leagueForm.valid||admins.length===0?true:null"
                            (click)="onCreateClicked()">Create</a>
-                    </ng-template>
-                    <ng-template [ngIf]="editMode">
+                    
+                    }
+                    @if (editMode) {
+
                         <a class="waves-effect waves-teal btn red league-edit-create__btn league-edit-create__btn--cancel" (click)="onCancelClicked()">Cancel</a>
                         <a class="waves-effect waves-teal btn light-blue league-edit-create__btn league-edit-create__btn--submit"
                            [attr.disabled]="!online||!leagueForm.valid||admins.length===0?true:null" (click)="onUpdateClicked()">Save</a>
-                    </ng-template>
+                    
+                    }
 
                 </div>
             </form>
@@ -136,4 +149,5 @@
     </div>
 
 
-</ng-template>
+
+}

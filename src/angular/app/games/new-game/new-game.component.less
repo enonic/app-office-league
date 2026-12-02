@@ -10,24 +10,24 @@
   &__container {
     display: flex;
 
-    @media @landscape {
+    @media @{landscape} {
       flex-direction: row;
     }
-    @media @mobile-portrait {
+    @media @{mobile-portrait} {
       flex-direction: column;
     }
   }
 
   &__selection {
-    @media @landscape {
+    @media @{landscape} {
       flex: .6;
     }
-    @media @mobile-portrait {
+    @media @{mobile-portrait} {
     }
   }
 
   &__actions {
-    @media @landscape {
+    @media @{landscape} {
       flex: .4;
 
       display: flex;
@@ -35,7 +35,7 @@
       align-items: center;
       justify-content: flex-start;
     }
-    @media @mobile-portrait {
+    @media @{mobile-portrait} {
     }
 
     &--team-toggle {

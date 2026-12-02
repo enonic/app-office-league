@@ -1,32 +1,56 @@
 <div class="league-player-list" [class.with-header]="!!title">
-    <h4 *ngIf="title" class="league-player-list__heading">{{title}}</h4>
+    @if (title) {
+    <h4 class="league-player-list__heading">{{title}}</h4>
+    }
 
 
-    <a href="#!" class="league-player-list__item" *ngFor="let leaguePlayer of leaguePlayers"
+    @for (leaguePlayer of leaguePlayers; track leaguePlayer) {
+    <a href="#!" class="league-player-list__item"
        (click)="onLeaguePlayerClicked(leaguePlayer, $event)">
-        <league-summary *ngIf="displayLeagues" [league]="leaguePlayer.league" [displayPlayBtn]="profile" [rating]="leaguePlayer.rating"
+        @if (displayLeagues) {
+        <league-summary [league]="leaguePlayer.league" [displayPlayBtn]="profile" [rating]="leaguePlayer.rating"
                         [ranking]="leaguePlayer.ranking"></league-summary>
-        <player-summary *ngIf="displayPlayers" [player]="leaguePlayer.player" [rating]="leaguePlayer.rating"
+        }
+        @if (displayPlayers) {
+        <player-summary [player]="leaguePlayer.player" [rating]="leaguePlayer.rating"
                         [ranking]="leaguePlayer.ranking" [pendingApproval]="!!leaguePlayer.pending"
                         [allowRemove]="allowRemove" (removePlayer)="onRemovePlayer($event)"
                         (approvePlayer)="onApprovePlayer($event)"></player-summary>
+        }
     </a>
-    <p *ngIf="leaguePlayers?.length == 0" class="league-player-list__item league-player-list__item--empty">
-        <ng-template [ngIf]="displayLeagues">
-            <ng-template [ngIf]="profile">You are not a member of any league yet - <a class="text-link" routerLink="/leagues">Discover leagues</a> or <a class="text-link" routerLink="/league-create">create your own</a></ng-template>
-            <ng-template [ngIf]="!profile">No leagues</ng-template>    
-        </ng-template>
-        <ng-template [ngIf]="displayPlayers">No players</ng-template>
-    </p>
-    <a *ngIf="leaguePlayers?.length > 0 && this.detailsPath" href="#!" class="league-player-list__more"
-       (click)="onDetailsClicked($event)">{{seeMoreText}}</a>
+    }
+    @if (leaguePlayers?.length == 0) {
+    <p class="league-player-list__item league-player-list__item--empty">
+        @if (displayLeagues) {
 
-    <ul class="pagination center" *ngIf="pages?.length > 1">
+            @if (profile) {
+You are not a member of any league yet - <a class="text-link" routerLink="/leagues">Discover leagues</a> or <a class="text-link" routerLink="/league-create">create your own</a>
+            }
+            @if (!profile) {
+No leagues
+            }
+        
+        }
+        @if (displayPlayers) {
+No players
+        }
+    </p>
+    }
+    @if (leaguePlayers?.length > 0 && this.detailsPath) {
+    <a href="#!" class="league-player-list__more"
+       (click)="onDetailsClicked($event)">{{seeMoreText}}</a>
+    }
+
+    @if (pages?.length > 1) {
+    <ul class="pagination center">
         <li [class.disabled]="currentPage === 1" class="waves-effect"><a (click)="setCurrentPage(currentPage - 1)"><i
                 class="material-icons">chevron_left</i></a></li>
-        <li *ngFor="let page of pages;" [class.active]="page == currentPage" class="waves-effect"><a
+        @for (page of pages; track page) {
+        <li [class.active]="page == currentPage" class="waves-effect"><a
                 (click)="setCurrentPage(page)">{{page}}</a></li>
+        }
         <li [class.disabled]="currentPage === pageCount" class="waves-effect"><a (click)="setCurrentPage(currentPage + 1)"><i
                 class="material-icons">chevron_right</i></a></li>
     </ul>
+    }
 </div>

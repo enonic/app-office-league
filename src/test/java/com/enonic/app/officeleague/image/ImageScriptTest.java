@@ -2,6 +2,7 @@ package com.enonic.app.officeleague.image;
 
 import com.google.common.io.ByteSource;
 
+import com.enonic.xp.content.ContentService;
 import com.enonic.xp.image.ImageService;
 import com.enonic.xp.media.MediaInfoService;
 import com.enonic.xp.testing.ScriptRunnerSupport;
@@ -23,6 +24,10 @@ public class ImageScriptTest
         when( imageService.readImage( any() ) ).thenReturn( ByteSource.wrap( new byte[]{1, 2, 3} ) );
         addService( ImageService.class, imageService );
         addService( MediaInfoService.class, mock( MediaInfoService.class ) );
+
+        final ContentService contentService = mock( ContentService.class );
+        when( contentService.getBinary( any(), any() ) ).thenReturn( ByteSource.wrap( new byte[]{1, 2, 3} ) );
+        addService( ContentService.class, contentService );
     }
 
     @Override

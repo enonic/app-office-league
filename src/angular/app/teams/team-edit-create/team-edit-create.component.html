@@ -1,7 +1,10 @@
-<ng-template [ngIf]="id == '' && !createMode">
+@if (id == '' && !createMode) {
+
     <loading></loading>
-</ng-template>
-<ng-template [ngIf]="id != '' || createMode">
+
+}
+@if (id != '' || createMode) {
+
     <div class="card edit-form">
         <div class="card-content">
             <span class="card-title">Edit team</span>
@@ -30,16 +33,20 @@
                             <i class="material-icons prefix team__players-titleicon">people</i>
                             <h6 class="team__players-title">Team Players</h6>
                         </li>
-                        <li *ngFor="let player of players">
+                        @for (player of players; track player) {
+                        <li>
                             <player-summary [player]="player"></player-summary>
                         </li>
+                        }
                     </ul>
-                    <ng-template [ngIf]="createMode">
+                    @if (createMode) {
+
                         <button class="btn waves-effect waves-light grey darken-1" type="button" name="selectPlayer"
                                 (click)="onSelectPlayerClicked()">
                             Select player
                         </button>
-                    </ng-template>
+                    
+                    }
 
                 </div>
                 <div class="row">
@@ -63,7 +70,8 @@
             </form>
         </div>
     </div>
-</ng-template>
+
+}
 
 <div class="modal center player-select-modal" materialize="modal">
     <div class="modal-content">

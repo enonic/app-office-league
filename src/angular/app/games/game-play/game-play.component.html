@@ -17,7 +17,8 @@
     </div>
 
     <div class="game-bottom-bar">
-        <div class="game-bottom-bar-items" [ngClass]="nameClassesGameTopBarItems" *ngIf="showMenu && (expectedRedScore >= 0 && expectedBlueScore >= 0)">
+        @if (showMenu && (expectedRedScore >= 0 && expectedBlueScore >= 0)) {
+        <div class="game-bottom-bar-items" [ngClass]="nameClassesGameTopBarItems">
             <div class="game-score">
                 <div class="game-play__team-score game-play__red-score" [class.game-play__red-score_paused]="showMenu" [ngClass]="nameClassesGamePlayScoreRed">{{expectedRedScore}}</div>
                 <div class="game-play__time">
@@ -26,6 +27,7 @@
                 <div class="game-play__team-score game-play__blue-score" [class.game-play__blue-score_paused]="showMenu" [ngClass]="nameClassesGamePlayScoreBlue">{{expectedBlueScore}}</div>
             </div>
         </div>
+        }
         <div class="game-bottom-bar-message" [ngClass]="nameClassesGameBottomBarMsg">
             <div class="game-bottom-bar-message__container">
                 <img src="{{messagePlayer ? messagePlayer.imageUrl+'?size=200' : null}}" alt="{{messagePlayer?.name}}">
@@ -79,10 +81,13 @@
                 </g>
             </svg>
 
-            <ng-template [ngIf]="bluePlayer1 == null">
+            @if (bluePlayer1 == null) {
+
                 <loading></loading>
-            </ng-template>
-            <ng-template [ngIf]="bluePlayer1 != null">
+            
+            }
+            @if (bluePlayer1 != null) {
+
                 <div class="sides">
 
                     <div class="side side-red">
@@ -117,7 +122,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <ng-template [ngIf]="redPlayer2 != null">
+                            @if (redPlayer2 != null) {
+
                                 <div class="game-play__player game-play__player--red" [ngClass]="nameClassesRed2" (click)="onPlayerClicked(redPlayer2)">
                                     <img class="game-play__player-img" src="{{redPlayer2? redPlayer2.imageUrl + '?size=200' : null}}" alt="{{redPlayer2?.name}}">
                                     <div class="game-play__player-name">
@@ -126,7 +132,8 @@
                                         </div>
                                     </div>
                                 </div>
-                            </ng-template>
+                            
+                            }
                         </div>
                     </div>
                     <div class="side side-blue">
@@ -139,7 +146,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <ng-template [ngIf]="bluePlayer2 != null">
+                            @if (bluePlayer2 != null) {
+
                                 <div class="game-play__player game-play__player--blue" [ngClass]="nameClassesBlue2" (click)="onPlayerClicked(bluePlayer2)">
                                     <img class="game-play__player-img" src="{{bluePlayer2? bluePlayer2.imageUrl + '?size=200' : null}}" alt="{{bluePlayer2?.name}}">
                                     <div class="game-play__player-name">
@@ -148,7 +156,8 @@
                                         </div>
                                     </div>
                                 </div>
-                            </ng-template>
+                            
+                            }
                         </div>
                         <svg class="add-goal add-goal--red" (click)="onBlueGoalClick()" height="300" viewBox="0 0 300 300" width="300" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
                             <g mask="url(#c)" transform="translate(-27753 4109)">
@@ -173,7 +182,8 @@
                         </svg>
                     </div>
                 </div>
-            </ng-template>
+            
+            }
 
         </div>
         <div class="game-play__commentator" [ngClass]="nameClassesGamePlayCommentator">

@@ -1,15 +1,22 @@
-<ng-template [ngIf]="team == null && !connectionError">
+@if (team == null && !connectionError) {
+
     <loading></loading>
-</ng-template>
-<ng-template [ngIf]="team == null && connectionError">
+
+}
+@if (team == null && connectionError) {
+
     <connection-error></connection-error>
-</ng-template>
-<div *ngIf="team != null" class="team-profile">
+
+}
+@if (team != null) {
+<div class="team-profile">
 
 
-    <div *ngIf="editable" class="fixed-action-btn">
+    @if (editable) {
+    <div class="fixed-action-btn">
         <a class="btn-floating btn-large waves-effect waves-light light-blue" (click)="onEditClicked()" [attr.disabled]="online?null:true"><i class="material-icons">mode_edit</i></a>
     </div>
+    }
 
     <div class="row team-profile__details">
         <img src="{{team.imageUrl}}?size=200" class="team-profile__avatar" alt="{{team.name}}">
@@ -19,12 +26,22 @@
             </div>
             <div class="team-profile__description">{{team.description}}</div>
 
-            <div class="team-profile__stats" *ngIf="team.stats">
-                <div class="team-profile__game-count" *ngIf="team.stats.gameCount > 0">{{format(team.stats.gameCount, '', 'game', 'games')}} played</div>
-                <div class="team-profile__game-count" *ngIf="team.stats.goalCount > 0">{{format(team.stats.goalCount, '', 'goal', 'goals')}} scored</div>
-                <div class="team-profile__game-count" *ngIf="team.stats.gameCount > 0">{{formatPercent(team.stats.winningPercent*100)}}% games won</div>
-                <div class="team-profile__game-count" *ngIf="team.stats.gameCount > 0">{{formatPercent(team.stats.goalsPerGame, 2)}} goals per game</div>
+            @if (team.stats) {
+            <div class="team-profile__stats">
+                @if (team.stats.gameCount > 0) {
+                <div class="team-profile__game-count">{{format(team.stats.gameCount, '', 'game', 'games')}} played</div>
+                }
+                @if (team.stats.goalCount > 0) {
+                <div class="team-profile__game-count">{{format(team.stats.goalCount, '', 'goal', 'goals')}} scored</div>
+                }
+                @if (team.stats.gameCount > 0) {
+                <div class="team-profile__game-count">{{formatPercent(team.stats.winningPercent*100)}}% games won</div>
+                }
+                @if (team.stats.gameCount > 0) {
+                <div class="team-profile__game-count">{{formatPercent(team.stats.goalsPerGame, 2)}} goals per game</div>
+                }
             </div>
+            }
         </div>
     </div>
 
@@ -41,3 +58,4 @@
     </div>
 
 </div>
+}

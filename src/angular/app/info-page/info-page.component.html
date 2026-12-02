@@ -1,8 +1,14 @@
-<ng-template [ngIf]="infoPage == null && !connectionError">
+@if (infoPage == null && !connectionError) {
+
     <loading></loading>
-</ng-template>
-<ng-template [ngIf]="infoPage == null && connectionError">
+
+}
+@if (infoPage == null && connectionError) {
+
     <connection-error></connection-error>
-</ng-template>
-<div *ngIf="infoPage != null" class="info-page" [innerHTML]="infoPage.body">
+
+}
+@if (infoPage != null) {
+<div class="info-page" [innerHTML]="infoPage.body">
 </div>
+}

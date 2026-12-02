@@ -1,7 +1,10 @@
-<ng-template [ngIf]="playerForm == null">
+@if (playerForm == null) {
+
     <loading></loading>
-</ng-template>
-<ng-template [ngIf]="playerForm != null">
+
+}
+@if (playerForm != null) {
+
     <div class="card edit-form player-create">
         <div class="card-content">
             <span class="card-title">Create player</span>
@@ -34,9 +37,11 @@
                         <label class="active" for="player-create__avatar">Avatar image</label>
                         <input type="file" id="player-create__avatar" accept="image/*" #fileInput style="display:none;">
 
-                        <div *ngIf="!!imageUrl" class="player-icon-frame">
+                        @if (!!imageUrl) {
+                        <div class="player-icon-frame">
                             <img [src]="imageUrl" alt="Player Image" class="player-icon preview player-create__avatar">
                         </div>
+                        }
 
                         <a class="waves-effect waves-teal btn player-create__btn--upload" (click)="fileInput.click()">Upload picture</a>
                     </div>
@@ -56,9 +61,11 @@
                         <i class="material-icons prefix">language</i>-->
                         <select class="browser-default" formControlName="nationality" id="player-create__nationality">
                             <option [value]="" disabled>Choose your nationality</option>
-                            <option *ngFor="let country of countries;" [value]="country.code" [selected]="country.code == nationality">
+                            @for (country of countries; track country) {
+                            <option [value]="country.code" [selected]="country.code == nationality">
                                 {{country.name}}
                             </option>
+                            }
                         </select>
                         <label class="nationality" for="player-create__nationality">Nationality</label>
                     </div>
@@ -71,4 +78,5 @@
             </form>
         </div>
     </div>
-</ng-template>
+
+}

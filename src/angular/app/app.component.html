@@ -10,20 +10,26 @@
 
         <span class="app__navbar-title">{{pageTitle}}</span>
 
-        <a *ngIf="!displayMenu" href="#" (click)="back()" class="app__navbar-back">
+        @if (!displayMenu) {
+        <a href="#" (click)="back()" class="app__navbar-back">
             <i class="material-icons">arrow_back</i>
         </a>
+        }
 
-        <a *ngIf="displayMenu" href="#!" (click)="home()" class="app__navbar-home">
+        @if (displayMenu) {
+        <a href="#!" (click)="home()" class="app__navbar-home">
             <img src="{{logoUrl}}"/>
         </a>
+        }
 
-        <ul *ngIf="!isNewUser" class="app__navbar-menu right hide-on-med-and-down">
+        @if (!isNewUser) {
+        <ul class="app__navbar-menu right hide-on-med-and-down">
             <li routerLinkActive="active" class="sidenav-close"><a routerLink="/leagues" href="#">Leagues</a></li>
             <li routerLinkActive="active" class="sidenav-close"><a routerLink="/teams" href="#">Teams</a></li>
             <li routerLinkActive="active" class="sidenav-close"><a routerLink="/players" href="#">Players</a></li>
             <li routerLinkActive="active" class="sidenav-close"><a routerLink="/games" href="#">Games</a></li>
-            <li *ngIf="isAuthenticated">
+            @if (isAuthenticated) {
+            <li>
                 <ul id="user-dropdown" class="dropdown-content">
                     <li><a href="#" routerLink="/">{{playerName}}</a></li>
                     <li><a href="#!" (click)="auth.logout()">Logout</a></li>
@@ -32,10 +38,14 @@
                 <a class="dropdown-trigger" href="#!" data-target="user-dropdown">{{playerName}}
                     <i class="material-icons right">arrow_drop_down</i></a>
             </li>
-            <li *ngIf="!isAuthenticated">
+            }
+            @if (!isAuthenticated) {
+            <li>
                 <a href="#!" (click)="auth.login()">Login</a>
             </li>
+            }
         </ul>
+        }
     </nav>
 </div>
 
@@ -45,8 +55,10 @@
     </div>
 </div>
 
-<ul *ngIf="!isNewUser" class="sidenav" id="mobile-sidenav">
-    <ng-template [ngIf]="isAuthenticated">
+@if (!isNewUser) {
+<ul class="sidenav" id="mobile-sidenav">
+    @if (isAuthenticated) {
+
         <li class="user-profile">
             <a href="#" class="sidenav-close right"><i class="material-icons right">close</i></a>
             <a href="#" routerLink="/">
@@ -55,19 +67,29 @@
             </a>
         </li>
         <li class="divider"></li>
-    </ng-template>
+    
+    }
     <li routerLinkActive="active" class="sidenav-close"><a routerLink="/leagues" href="#">Leagues</a></li>
     <li routerLinkActive="active" class="sidenav-close"><a routerLink="/teams" href="#">Teams</a></li>
     <li routerLinkActive="active" class="sidenav-close"><a routerLink="/players" href="#">Players</a></li>
     <li routerLinkActive="active" class="sidenav-close"><a routerLink="/games" href="#">Games</a></li>
-    <li *ngIf="infoPages?.length > 0" class="divider"></li>
-    <li *ngFor="let infoPage of infoPages" routerLinkActive="active"><a routerLink="/{{infoPage.name}}" href="#">{{infoPage.title}}</a></li>
+    @if (infoPages?.length > 0) {
     <li class="divider"></li>
-    <ng-template [ngIf]="!isAuthenticated" class="nav navbar-nav pull-right">
+    }
+    @for (infoPage of infoPages; track infoPage) {
+    <li routerLinkActive="active"><a routerLink="/{{infoPage.name}}" href="#">{{infoPage.title}}</a></li>
+    }
+    <li class="divider"></li>
+    @if (!isAuthenticated) {
+    <ng-template class="nav navbar-nav pull-right">
         <li><a href="#!" (click)="auth.login()">Login</a></li>
     </ng-template>
-    <ng-template [ngIf]="isAuthenticated">
+    }
+    @if (isAuthenticated) {
+
         <li><a href="#!" (click)="auth.logout()">Logout</a></li>
-    </ng-template>
+    
+    }
 
 </ul>
+}

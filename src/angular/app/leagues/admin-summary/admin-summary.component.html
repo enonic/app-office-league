@@ -1,10 +1,14 @@
-<ng-template [ngIf]="admin == null">
+@if (admin == null) {
+
     <loading></loading>
-</ng-template>
-<ng-template [ngIf]="admin != null">
+
+}
+@if (admin != null) {
+
     <div class="admin-summary">
         <img src="{{admin.imageUrl}}?size=42" alt="{{admin.name}}" class="admin-summary__avatar">
         <div class="admin-summary__name">{{admin.name}}</div>
         <a class="admin-summary__action" (click)="onRemoveClicked($event)"><i class="material-icons">highlight_off</i></a>
     </div>
-</ng-template>
+
+}

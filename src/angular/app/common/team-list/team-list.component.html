@@ -6,28 +6,42 @@
 </div>
 -->
 
-<div *ngIf="!hideSearchField" class="team-list__search global__search">
+@if (!hideSearchField) {
+<div class="team-list__search global__search">
     <i class="material-icons team-list__search-icon global__search-icon">search</i>
     <input [(ngModel)]="searchValue" (input)="onSearchFieldModified()" id="searchField" type="text" placeholder="Search" class="team-list__search-input global__search-input">
 </div>
+}
 
 
 <div class="team-list" [class.with-header]="!!title">
-    <h4 *ngIf="title" class="team-list__heading">{{title}}</h4>
-    <a href="#!" class="team-list__item" *ngFor="let team of teams;" (click)="onTeamClicked(team, $event)">
+    @if (title) {
+    <h4 class="team-list__heading">{{title}}</h4>
+    }
+    @for (team of teams; track team) {
+    <a href="#!" class="team-list__item" (click)="onTeamClicked(team, $event)">
         <team-summary [team]="team"></team-summary>
     </a>
-    <p *ngIf="teams?.length == 0" class="team-list__item team-list__item--empty">
+    }
+    @if (teams?.length == 0) {
+    <p class="team-list__item team-list__item--empty">
         No teams
     </p>
-    <a href="#!" *ngIf="teams?.length > 0 && this.detailsPath" class="team-list__more" (click)="onDetailsClicked($event)">See all teams</a>
+    }
+    @if (teams?.length > 0 && this.detailsPath) {
+    <a href="#!" class="team-list__more" (click)="onDetailsClicked($event)">See all teams</a>
+    }
 
-    <ul class="pagination center" *ngIf="pages?.length > 1">
+    @if (pages?.length > 1) {
+    <ul class="pagination center">
         <li [class.disabled]="currentPage === 1" class="waves-effect"><a (click)="setCurrentPage(currentPage - 1)"><i
                 class="material-icons">chevron_left</i></a></li>
-        <li *ngFor="let page of pages;" [class.active]="page == currentPage" class="waves-effect"><a
+        @for (page of pages; track page) {
+        <li [class.active]="page == currentPage" class="waves-effect"><a
                 (click)="setCurrentPage(page)">{{page}}</a></li>
+        }
         <li [class.disabled]="currentPage === pageCount" class="waves-effect"><a (click)="setCurrentPage(currentPage + 1)"><i
                 class="material-icons">chevron_right</i></a></li>
     </ul>
+    }
 </div>
