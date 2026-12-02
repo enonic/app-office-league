@@ -1,3 +1,9 @@
 kind: "WebApp"
 apis:
   - "asset"
+  - "set-image"
+  - "live-game"
+  - "import"
+  - "ranking"
+  - "team-fix"
+  - "player-link"

@@ -8,9 +8,11 @@ import java.util.function.Supplier;
 import javax.imageio.ImageIO;
 
 import com.google.common.base.Strings;
+import com.google.common.hash.Hashing;
 import com.google.common.io.ByteSource;
 
 import com.enonic.xp.content.ContentId;
+import com.enonic.xp.content.ContentService;
 import com.enonic.xp.image.ImageService;
 import com.enonic.xp.image.ReadImageParams;
 import com.enonic.xp.image.ScaleParams;
@@ -28,6 +30,8 @@ public final class ImageHandler
     private Supplier<ImageService> imageService;
 
     private Supplier<MediaInfoService> mediaInfoService;
+
+    private Supplier<ContentService> contentService;
 
     private String id;
 
@@ -94,8 +98,11 @@ public final class ImageHandler
         throws IOException
     {
         final ReadImageParams.Builder params = ReadImageParams.newImageParams();
-        params.contentId( ContentId.from( this.id ) );
-        params.binaryReference( BinaryReference.from( this.name ) );
+        final ContentId contentId = ContentId.from( this.id );
+        final BinaryReference binaryReference = BinaryReference.from( this.name );
+        params.contentId( contentId );
+        params.binaryReference( binaryReference );
+        params.attachmentSha512( contentService.get().getBinary( contentId, binaryReference ).hash( Hashing.sha512() ).toString() );
         params.scaleParams( parseScaleParams( this.scale ) );
         if ( this.background != null )
         {
@@ -202,5 +209,6 @@ public final class ImageHandler
     {
         this.imageService = context.getService( ImageService.class );
         this.mediaInfoService = context.getService( MediaInfoService.class );
+        this.contentService = context.getService( ContentService.class );
     }
 }
