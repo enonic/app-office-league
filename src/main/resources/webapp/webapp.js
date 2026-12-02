@@ -11,7 +11,7 @@ const manifest = require("/lib/pwa/manifest-controller.js");
 
 const controllers = {
     assets: require("./controllers/assets.js"),
-    grapql: require("../services/graphql/graphql.js"),
+    grapql: require("../apis/graphql/graphql.js"),
     playerImage: require("./controllers/player-image.js"),
     leagueImage: require("./controllers/league-image.js"),
     teamImage: require("./controllers/team-image.js"),
@@ -142,9 +142,9 @@ function defaultRoute(req) {
         logoutUrl: portalLib.logoutUrl({ redirect: baseAbsoluteUrl, type: "absolute" }),
         logoutMarketingUrl: portalLib.url({ path: '/', type: 'absolute'}),
         idProvider: portalLib.idProviderUrl(),
-        setImageUrl: portalLib.serviceUrl({ service: "set-image" }),
+        setImageUrl: portalLib.apiUrl({ api: app.name + ":set-image" }),
         liveGameUrl: getWebSocketUrl(
-            portalLib.serviceUrl({ service: "live-game", type: "absolute" })
+            portalLib.apiUrl({ api: app.name + ":live-game", type: "absolute" })
         ),
         publicKey: keyPair.publicKey,
     };
