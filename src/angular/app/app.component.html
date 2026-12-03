@@ -81,9 +81,7 @@
     }
     <li class="divider"></li>
     @if (!isAuthenticated) {
-    <ng-template class="nav navbar-nav pull-right">
         <li><a href="#!" (click)="auth.login()">Login</a></li>
-    </ng-template>
     }
     @if (isAuthenticated) {
 
