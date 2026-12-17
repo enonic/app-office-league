@@ -9,7 +9,7 @@ graphql = "3.1.0"
 geoip = "3.0.1"
 text-encoding = "3.1.0"
 notifications = "3.0.2"
-asset = "2.0.1"
+asset = "2.1.0"
 
 [libraries]
 junit-jupiter     = { module = "org.junit.jupiter:junit-jupiter",  version.ref = "junit" }
